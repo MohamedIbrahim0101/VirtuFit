@@ -13,8 +13,9 @@ export default function Header() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <button type="button" className="brand-link" data-nav="home">
-          VirtuFit
+        <button type="button" className="brand-link" data-nav="home" aria-label="VirtuFit home">
+          <span className="brand-symbol" aria-hidden="true">V</span>
+          <span className="brand-wordmark">VirtuFit</span>
         </button>
 
         <nav className="nav-links" aria-label="Primary navigation">

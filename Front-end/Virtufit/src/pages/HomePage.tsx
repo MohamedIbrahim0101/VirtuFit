@@ -24,9 +24,9 @@ export default function HomePage() {
     <section id="view-home" className="view-section active" aria-labelledby="home-heading">
       <div className="hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">VirtuFit · 2D virtual try-on</p>
+          <p className="eyebrow">Your virtual fitting room</p>
           <h1 id="home-heading" className="hero-title">
-            Try on your wardrobe before you wear it
+            Find the look that feels like <em>you.</em>
           </h1>
           <p className="hero-subtitle">
             Put tailored jackets, silk shirts and pleated trousers on your own photo. Change the color, adjust the fit, and compare before and after in one calm space.
@@ -50,6 +50,7 @@ export default function HomePage() {
 
         <div className="card hero-preview-card">
           <div className="preview-stage" id="home-preview-stage">
+            <span className="preview-label"><span className="preview-label-dot" /> Studio preview</span>
             <canvas id="home-preview-canvas" width="600" height="800" aria-label="Preview of a blazer on a sample portrait" />
           </div>
           <div className="preview-card-footer">
