@@ -124,8 +124,8 @@ async def generate_try_on(
                 if elapsed >= max_wait_seconds:
                     raise AIServiceError(
                         "Try-on generation exceeded the 15-minute "
-                        "time limit. Check the Colab runtime and "
-                        "the AI model."
+                        "time limit. Check that "
+                        "the configured GPU worker is available."
                     )
 
                 # Give the model time to process the images.
@@ -203,12 +203,12 @@ async def generate_try_on(
     except httpx.TimeoutException as exc:
         raise AIServiceError(
             "A request to the AI service timed out. Check that "
-            "Colab and the ngrok tunnel are running."
+            "the configured GPU worker is available."
         ) from exc
 
     except httpx.RequestError as exc:
         raise AIServiceError(
             "Could not connect to the AI service. Check the public "
-            "URL and make sure the Colab service is running."
+            "URL and make sure the configured GPU worker is running."
         ) from exc
 

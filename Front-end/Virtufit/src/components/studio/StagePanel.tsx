@@ -54,12 +54,19 @@ export default function StagePanel() {
       </div>
 
       <div className="stage-actions">
+        <button type="button" id="btn-try-on" className="btn btn-primary">Try on with AI</button>
         <button type="button" id="btn-save-look" className="btn btn-primary">
           Save look
         </button>
         <button type="button" id="btn-remove-photo" className="btn btn-secondary">
           Remove photo
         </button>
+      </div>
+      <p id="try-on-status" className="status-note" role="status" aria-live="polite" />
+      <div id="try-on-error" className="error-note" role="alert" />
+      <div id="try-on-result-wrap" hidden>
+        <h3>Generated try-on</h3>
+        <img id="try-on-result" className="try-on-result" alt="AI generated virtual try-on result" />
       </div>
     </section>
   );

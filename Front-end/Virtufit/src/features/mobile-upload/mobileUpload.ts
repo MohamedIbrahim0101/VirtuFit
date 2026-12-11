@@ -3,6 +3,7 @@ import {canReachServer, fetchWithTimeout} from '../../lib/http';
 import {saveText} from '../../lib/storage';
 import {STORAGE_KEYS} from '../../state/appState';
 import {BROADCAST_CHANNEL_NAME} from '../studio/phoneTransfer';
+import {transferApiUrl} from '../../lib/transferApi';
 
 /**
  * The phone side of the QR flow: the person opens "#m-<sessionId>", picks a photo,
@@ -69,7 +70,7 @@ async function sendPhotoToStudio(sessionId: string, photo: string): Promise<void
   status.textContent = 'Sending photo to your studio…';
   try {
     const response = await fetchWithTimeout(
-      `/api/transfers/${encodeURIComponent(sessionId)}`,
+      transferApiUrl(`api/transfers/${encodeURIComponent(sessionId)}`),
       {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},

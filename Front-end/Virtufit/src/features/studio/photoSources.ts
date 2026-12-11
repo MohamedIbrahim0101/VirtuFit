@@ -34,8 +34,12 @@ function setupFileUpload(): HTMLInputElement {
   function loadFile(file: File | undefined): void {
     clearNote(errorBox);
 
-    if (!file || !file.type.startsWith('image/')) {
-      showNote(errorBox, 'Please choose an image file (JPEG, PNG or WebP).');
+    if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      showNote(errorBox, 'Please choose a JPEG, PNG or WebP image.');
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      showNote(errorBox, 'Please choose an image that is 15 MB or smaller.');
       return;
     }
 

@@ -27,6 +27,14 @@ export default function PhotoPanel() {
         <div id="upload-error" className="error-note" role="alert" />
       </div>
 
+      <div className="form-group" style={{marginTop: 16}}>
+        <label htmlFor="clothing-file-input" className="form-label">Clothing image for AI try-on</label>
+        <input id="clothing-file-input" type="file" accept="image/jpeg,image/png,image/webp" className="input-field" />
+        <img id="clothing-preview" className="try-on-clothing-preview" alt="Selected clothing image preview" hidden />
+        <p id="clothing-file-name" className="status-note" aria-live="polite">Choose a JPEG, PNG or WebP image (up to 15 MB).</p>
+        <div id="clothing-error" className="error-note" role="alert" />
+      </div>
+
       {/* Phone QR */}
       <div id="pane-qr" className="source-pane">
         <p className="status-note">Scan this code with your phone, then take or pick a photo and it will show up here.</p>

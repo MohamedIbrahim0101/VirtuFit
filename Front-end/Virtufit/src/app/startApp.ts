@@ -6,6 +6,7 @@ import {getMobileSessionId, setupMobileUpload} from '../features/mobile-upload/m
 import {setupNavigation} from '../features/navigation';
 import {setupSavedLooks} from '../features/saved/savedLooks';
 import {setupStudio} from '../features/studio';
+import {setupTryOn} from '../features/try-on';
 import {setupSupportModal} from '../features/support/supportModal';
 
 let started = false;
@@ -30,6 +31,7 @@ export function startApp(): void {
   setupNavigation();
   setupHomePreview();
   setupStudio();
+  setupTryOn();
   setupInventory();
   setupSavedLooks();
   setupAuth();

@@ -5,6 +5,7 @@ import {loadJson, removeItem} from '../../lib/storage';
 import {appState, STORAGE_KEYS} from '../../state/appState';
 import {showView} from '../navigation';
 import {setPortraitFromSource} from './stage';
+import {transferApiUrl} from '../../lib/transferApi';
 
 /**
  * Sending a photo from a phone.
@@ -114,7 +115,7 @@ async function checkForPhoto(sessionId: string): Promise<void> {
   // 2. Another device: ask the relay API. Failures are fine, we just try again next tick.
   if (!canReachServer()) return;
   try {
-    const response = await fetchWithTimeout(`/api/transfers/${encodeURIComponent(sessionId)}`, {method: 'GET'}, RELAY_TIMEOUT_MS);
+    const response = await fetchWithTimeout(transferApiUrl(`api/transfers/${encodeURIComponent(sessionId)}`), {method: 'GET'}, RELAY_TIMEOUT_MS);
     if (!response.ok) return;
     const data = await response.json();
     if (data && data.pending === false && data.imageData) {

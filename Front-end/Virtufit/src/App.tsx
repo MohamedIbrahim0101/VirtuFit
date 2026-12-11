@@ -1,8 +1,8 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import {useEffect} from 'react';
+import MainLayout from './components/layout/MainLayout';
+import {startApp} from './app/startApp';
 
 export default function App() {
-  return <div></div>;
+  useEffect(() => startApp(), []);
+  return <MainLayout />;
 }
