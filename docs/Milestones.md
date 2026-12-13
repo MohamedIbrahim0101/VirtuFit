@@ -1,324 +1,492 @@
+# VirtuFit — Project Milestones & Deliverables
 
-# VirtuFit — Project Milestones
+**Project Name:** VirtuFit — AI-Powered Virtual Try-On System
+**Project Type:** Artificial Intelligence / Computer Vision
+**Team Size:** 5 Members
+**Repository:** https://github.com/MohamedIbrahim0101/VirtuFit
 
-## Project Team
+## 1. Project Overview
 
-Team size: 5 members
+VirtuFit is an AI-powered virtual try-on system that allows users to visualize how clothing items may look on a person by combining a person image with a clothing image. The system uses a pretrained virtual try-on model and a backend API to process images and return generated results.
 
-Development approach: Modular development with GitHub, task ownership, feature branches, and Pull Requests.
+The project aims to integrate AI inference, backend services, and a user-facing application into a functional and maintainable system.
 
-AI experimentation environment: Google Colab.
+## 2. Project Milestones and Deadlines
 
-## Milestone 1 — Requirements, Research, and Setup
-
-### Objective
-
-Establish the project requirements, select an initial technical direction, and prepare the development workflow.
-
-### Tasks
-
-- [ ] Finalize the project scope and MVP requirements.
-- [ ] Define supported inputs and expected outputs.
-- [ ] Research suitable pretrained Virtual Try-On models.
-- [ ] Evaluate VITON-HD and other relevant dataset options.
-- [ ] Review model, dataset, and dependency licenses.
-- [ ] Compare candidate models by visual quality, runtime, GPU requirements, and integration complexity.
-- [ ] Create the GitHub repository structure.
-- [ ] Configure the Python development environment.
-- [ ] Prepare a Google Colab notebook.
-- [ ] Document dataset access and setup requirements.
-- [ ] Define the initial Git branching and Pull Request workflow.
-- [ ] Assign task owners and establish progress tracking.
-
-### Deliverables
-
-- Approved project scope.
-- Milestone plan.
-- Model research report.
-- Dataset assessment.
-- Initial development setup.
-- Documented task assignments.
-
-### Acceptance Criteria
-
-- The MVP requirements are documented.
-- At least one suitable model candidate has been investigated.
-- Dataset and model licensing constraints are documented.
-- Team responsibilities are assigned.
-- The project setup instructions are reproducible.
+| Milestone                          | Deadline         | Main Deliverable                                                                          |
+| ---------------------------------- | ---------------- | ----------------------------------------------------------------------------------------- |
+| M1 — Project Planning & Management | 16 October 2026  | Project proposal, project plan, team roles, risk assessment, KPIs                         |
+| M2 — Literature Review             | 16 October 2026  | Related-work review, model comparison, evaluation and improvement plan                    |
+| M3 — Requirements Gathering        | 16 October 2026  | Stakeholder analysis, user stories, use cases, functional and non-functional requirements |
+| M4 — System Analysis & Design      | 6 November 2026  | UML diagrams, architecture, database design, UI/UX, deployment and API design             |
+| M5 — Implementation & Execution    | 30 November 2026 | Integrated application, AI model, backend, frontend and source-code documentation         |
+| M6 — Testing & Quality Assurance   | 30 November 2026 | Test plan, test cases, integration testing, bug reports and validation results            |
+| M7 — Final Presentation & Reports  | 4 December 2026  | Final report, user manual, technical documentation, presentation and demonstration        |
 
 ---
 
-## Milestone 2 — Dataset Preparation and Baseline Inference
+# M1 — Project Planning & Management
 
-### Objective
+**Deadline: 16 October 2026**
 
-Prepare the required image inputs and demonstrate that a candidate pretrained model can generate an initial virtual try-on result.
+### Objectives
 
-### Tasks
-
-- [ ] Obtain authorized access to the selected dataset.
-- [ ] Review its structure and annotations.
-- [ ] Validate image files and dimensions.
-- [ ] Identify the input format required by the selected model.
-- [ ] Implement the required preprocessing steps.
-- [ ] Create a small representative test set.
-- [ ] Configure the pretrained model in Google Colab.
-- [ ] Load the model and its required weights.
-- [ ] Run inference on representative examples.
-- [ ] Record successful and failed cases.
-- [ ] Measure inference time and GPU memory usage.
-- [ ] Save sample results for evaluation.
-- [ ] Document the complete inference procedure.
-
-### Deliverables
-
-- Dataset preparation procedure.
-- Preprocessing implementation.
-- Reproducible Colab notebook.
-- Baseline inference results.
-- Initial performance measurements.
-- Known limitations report.
-
-### Acceptance Criteria
-
-- The selected model loads successfully in the target environment.
-- Valid input images can be processed.
-- At least one valid generated output is produced.
-- The experiment can be reproduced using the documented instructions.
-- Runtime, hardware requirements, and observed failures are recorded.
-
----
-
-## Milestone 3 — AI Pipeline Development and Evaluation
-
-### Objective
-
-Organize the successful baseline experiment into a reusable AI pipeline and evaluate its output quality.
+Establish the project scope, objectives, schedule, responsibilities, and management process.
 
 ### Tasks
 
-- [ ] Separate model loading, preprocessing, inference, and postprocessing.
-- [ ] Define a consistent input and output interface.
-- [ ] Implement input validation required by the model.
-- [ ] Add structured error handling.
-- [ ] Evaluate outputs on a representative set of examples.
-- [ ] Document visual quality issues and failure cases.
-- [ ] Compare results with the initial baseline.
-- [ ] Optimize preprocessing and inference where appropriate.
-- [ ] Document GPU and memory requirements.
-- [ ] Prepare the pipeline for backend integration.
+1. Write the project proposal, including the problem statement, objectives, scope, and expected outcomes.
+2. Define the project plan and timeline using a Gantt chart.
+3. Divide responsibilities among the five team members.
+4. Identify technical, scheduling, integration, and deployment risks.
+5. Define measurable KPIs for evaluating the completed system.
+6. Establish the GitHub repository structure, collaboration rules, and commit conventions.
 
 ### Deliverables
 
-- Modular AI inference pipeline.
-- Documented model interface.
-- Evaluation samples and results.
-- Performance report.
-- Pipeline usage instructions.
+* `docs/Project_Proposal.md`
+* `docs/Project_Plan.md`
+* `docs/Milestones.md`
+* `docs/Team_Roles.md`
+* `docs/Risk_Assessment.md`
+* `docs/KPIs.md`
 
-### Acceptance Criteria
+### Completion Criteria
 
-- The pipeline processes supported inputs consistently.
-- The input and output contracts are documented.
-- Errors are handled without uncontrolled application failures.
-- Visual quality and performance are evaluated using multiple examples.
-- The pipeline can be invoked independently of the frontend.
+* Project objectives and scope are approved by the team.
+* Every member has defined responsibilities.
+* All milestones have deadlines and deliverables.
+* Project risks and mitigation strategies are documented.
+* Planning documents are committed to GitHub.
 
----
+# M2 — Literature Review
 
-## Milestone 4 — Backend API Development
+**Deadline: 16 October 2026**
 
-### Objective
+### Objectives
 
-Expose the AI pipeline through a documented backend API.
+Study existing virtual try-on solutions and justify the project's technical approach.
 
 ### Tasks
 
-- [ ] Set up the FastAPI application.
-- [ ] Create a health-check endpoint.
-- [ ] Define the image-upload endpoint.
-- [ ] Validate image formats, sizes, and required inputs.
-- [ ] Implement temporary file handling.
-- [ ] Integrate the AI inference pipeline.
-- [ ] Return generated images or result references.
-- [ ] Handle validation, inference, and server errors.
-- [ ] Add automated API tests.
-- [ ] Document setup and execution instructions.
-- [ ] Evaluate whether inference should run locally, in Colab, or on a separate GPU service.
+1. Review research papers and existing virtual try-on systems.
+2. Investigate image-based virtual try-on techniques.
+3. Study the selected FASHN VTON 1.5 model and its requirements.
+4. Review supporting technologies such as DWPose and human parsing where relevant to the implementation.
+5. Compare available approaches based on quality, computational cost, hardware requirements, and integration complexity.
+6. Document limitations, ethical considerations, and potential improvements.
+7. Record lecturer feedback when it becomes available.
 
 ### Deliverables
 
-- FastAPI application.
-- Health-check endpoint.
-- Virtual Try-On inference endpoint.
-- API documentation.
-- Automated backend tests.
-- Backend setup instructions.
+* `docs/Literature_Review.md`
+* `docs/Model_Selection.md`
+* `docs/Feedback_and_Evaluation.md`
+* `docs/Suggested_Improvements.md`
+* `docs/Final_Grading_Criteria.md`
 
-### Acceptance Criteria
+### Completion Criteria
 
-- The health-check endpoint responds successfully.
-- Valid requests can reach the inference pipeline.
-- Invalid requests receive appropriate error responses.
-- Successful requests return an accessible result.
-- API behavior is covered by basic tests.
+* Relevant research and existing solutions are reviewed.
+* The choice of model and supporting technologies is justified.
+* Sources are cited consistently.
+* Limitations and possible improvements are documented.
+* Lecturer feedback is recorded when received; no feedback is fabricated.
 
----
+# M3 — Requirements Gathering
 
-## Milestone 5 — Frontend Development and System Integration
+**Deadline: 16 October 2026**
 
-### Objective
+### Objectives
 
-Provide a usable interface and connect the frontend, backend, and AI pipeline.
+Define the intended users, system features, technical constraints, and expected behavior.
 
 ### Tasks
 
-- [ ] Set up the React application.
-- [ ] Create the person-image upload interface.
-- [ ] Create the clothing-image upload interface.
-- [ ] Display image previews.
-- [ ] Validate basic user inputs.
-- [ ] Add processing and loading states.
-- [ ] Integrate frontend requests with the backend API.
-- [ ] Display generated results.
-- [ ] Add understandable error messages.
-- [ ] Test the complete user workflow.
-- [ ] Fix integration issues across components.
+1. Identify stakeholders and their needs.
+2. Define user stories and use cases.
+3. Specify functional requirements.
+4. Specify non-functional requirements.
+5. Define image upload, image validation, processing, and result delivery requirements.
+6. Establish security and privacy requirements for uploaded images.
+7. Define measurable acceptance criteria for the main user flows.
+
+### Functional Requirements
+
+* The user can provide a person image.
+* The user can provide a clothing image.
+* The system validates supported image formats and file sizes.
+* The backend accepts requests through the virtual try-on API.
+* The AI service processes valid requests and generates a result.
+* The system returns the generated image or an informative error.
+* The application handles processing failures and invalid inputs appropriately.
+
+### Non-Functional Requirements
+
+* **Performance:** Measure end-to-end inference time and report representative results.
+* **Reliability:** Handle failed inference requests and invalid images without crashing the service.
+* **Security:** Validate inputs, avoid exposing secrets, and restrict unnecessary access to uploaded images.
+* **Usability:** Provide clear upload instructions, loading indicators, and error messages.
+* **Maintainability:** Use modular code, consistent naming, and documentation.
+* **Scalability:** Document the limitations of the current inference environment and future deployment options.
+* **Privacy:** Define image retention and deletion policies.
 
 ### Deliverables
 
-- React user interface.
-- Integrated frontend and backend.
-- End-to-end Virtual Try-On workflow.
-- Integration test results.
-- User instructions.
+* `docs/Stakeholder_Analysis.md`
+* `docs/User_Stories.md`
+* `docs/Use_Cases.md`
+* `docs/Functional_Requirements.md`
+* `docs/Non_Functional_Requirements.md`
+* `docs/Acceptance_Criteria.md`
 
-### Acceptance Criteria
+### Completion Criteria
 
-- Users can select both required images.
-- Valid requests reach the backend.
-- The generated output is displayed correctly.
-- Loading and error states are handled.
-- The complete workflow works in the agreed test environment.
+* Core system requirements are documented.
+* User stories are linked to testable acceptance criteria.
+* The team agrees on the minimum viable product (MVP).
 
----
+# M4 — System Analysis & Design
 
-## Milestone 6 — Testing, Evaluation, and Final Delivery
+**Deadline: 6 November 2026**
 
-### Objective
+### Objectives
 
-Validate the integrated MVP, document limitations, and prepare the project for demonstration.
+Define the system architecture, data flow, interfaces, and design decisions before completing integration.
+
+### 4.1 Problem Statement and Objectives
+
+* Define the problem of visualizing clothing on a person without physically trying it on.
+* Specify the project's goals, scope, constraints, and expected outcomes.
+
+### 4.2 UML and System Behavior
+
+Prepare the following diagrams:
+
+* Use Case Diagram and Use Case Descriptions.
+* Class Diagram.
+* Sequence Diagrams for image submission, AI inference, and result delivery.
+* Activity Diagram for the virtual try-on workflow.
+* State Diagram for request-processing states, where applicable.
+
+### 4.3 Software Architecture
+
+Document the relationship between:
+
+* Frontend / user interface.
+* FastAPI backend.
+* AI inference service.
+* FASHN VTON 1.5 model and supporting components.
+* Image storage, if implemented.
+* External hosting and runtime environment.
+
+### 4.4 Database and Data Modeling
+
+* Determine whether persistent database storage is required for the MVP.
+* If applicable, create the ER Diagram.
+* Define logical and physical schemas, attributes, primary keys, foreign keys, and relationships.
+* Document normalization and data-retention decisions.
+
+**Note:** Do not invent database tables if the current implementation does not need a database. Document the actual architecture and distinguish planned features from implemented ones.
+
+### 4.5 Data Flow and API Design
+
+* Create context-level and detailed Data Flow Diagrams (DFDs).
+* Document request and response formats.
+* Specify API routes, parameters, validation rules, and error responses.
+* Define the interface between the FastAPI backend and the AI inference service.
+
+### 4.6 UI/UX Design
+
+* Prepare wireframes and mockups for the main screens.
+* Document layout, colors, typography, accessibility, and user feedback.
+* Map the main user flow from image selection to generated result.
+
+### 4.7 Deployment and Integration
+
+* Document the technology stack.
+* Prepare a Component Diagram and Deployment Diagram.
+* Define environment variables, dependency management, and deployment configuration.
+* Document the intended integration between the frontend, backend, and AI runtime.
+
+### Deliverables
+
+* `docs/System_Analysis_and_Design.md`
+* `docs/Software_Architecture.md`
+* `docs/diagrams/`
+* `docs/Database_Design.md` (if applicable)
+* `docs/API_Documentation.md`
+* `docs/UI_UX_Design.md`
+* `docs/Deployment_Design.md`
+
+### Completion Criteria
+
+* Architecture and interfaces are documented.
+* Diagrams represent the actual planned system.
+* API contracts and error handling are defined.
+* The team agrees on how the components will be integrated.
+
+# M5 — Implementation (Source Code & Execution)
+
+**Deadline: 30 November 2026**
+
+### Objectives
+
+Complete the functional system, integrate the AI model with the backend, and prepare the application for demonstration.
+
+### 5.1 AI Model Integration
+
+* Load the selected pretrained model and its required supporting components.
+* Verify that model weights and configuration files are available.
+* Implement the image preprocessing and inference workflow.
+* Validate the generated output.
+* Measure inference time and document hardware requirements.
+* Avoid unnecessary model downloads during development by reusing saved model files when supported by the runtime.
+
+### 5.2 Backend Development
+
+* Implement the FastAPI application.
+* Implement the virtual try-on endpoint.
+* Validate uploaded images and request parameters.
+* Connect the API to the AI inference service.
+* Return generated images and meaningful error responses.
+* Add health checks, logging, and appropriate exception handling.
+* Document installation, configuration, and execution.
+
+### 5.3 Frontend Development
+
+* Implement the image-upload interface.
+* Add image previews and validation feedback.
+* Show processing status while inference is running.
+* Display the generated result.
+* Handle API errors and allow users to retry failed requests.
+
+### 5.4 Integration
+
+* Connect the frontend to the backend.
+* Connect the backend to the AI inference service.
+* Verify that the complete request-response workflow operates correctly.
+* Test the system using valid and invalid images.
+* Ensure that local configuration and environment variables are documented.
+
+### 5.5 Code Quality and Version Control
+
+* Organize code into reusable modules.
+* Follow consistent coding standards and naming conventions.
+* Add meaningful comments where needed.
+* Keep secrets, virtual environments, model weights, and temporary outputs out of Git.
+* Use meaningful commits and feature branches or pull requests where practical.
+* Maintain an accurate README with installation and execution instructions.
+* Configure automated checks where feasible.
+
+### Deliverables
+
+* Source code in the GitHub repository.
+* `backend/main.py`
+* `backend/ai_service.py`
+* `backend/requirements.txt`
+* Frontend source code.
+* `README.md`
+* `docs/API_Documentation.md`
+* Configuration example files such as `.env.example`, without real secrets.
+* Demonstration of the integrated system.
+
+### Completion Criteria
+
+* The application can be launched using the documented instructions.
+* A valid request can travel from the frontend through FastAPI to the AI model.
+* The system returns a generated result or a clear error.
+* The required code and documentation are committed to GitHub.
+* The MVP works without relying on mock AI output.
+
+# M6 — Testing & Quality Assurance
+
+**Deadline: 30 November 2026**
+
+### Objectives
+
+Verify correctness, integration, reliability, usability, and the quality of generated results.
 
 ### Tasks
 
-- [ ] Run end-to-end tests.
-- [ ] Test invalid and unsupported image inputs.
-- [ ] Evaluate visual quality on representative examples.
-- [ ] Record inference performance and resource requirements.
-- [ ] Fix high-priority bugs.
-- [ ] Review error handling and temporary file cleanup.
-- [ ] Verify dependency and asset licenses.
-- [ ] Review privacy and security considerations.
-- [ ] Finalize project documentation.
-- [ ] Prepare the project demonstration.
-- [ ] Record known limitations and future improvements.
+1. Prepare a formal test plan and test cases.
+2. Test API health checks and endpoint behavior.
+3. Test valid person and clothing images.
+4. Test unsupported formats, missing images, and invalid inputs.
+5. Test model loading and inference failures.
+6. Test frontend-backend integration.
+7. Evaluate generated images using documented qualitative criteria and, where suitable, quantitative metrics.
+8. Measure representative response times and record the test environment.
+9. Record defects, fixes, and retest results.
+10. Conduct user acceptance testing against the agreed requirements.
+
+### Example Test Cases
+
+| Test                             | Expected Result                                                     |
+| -------------------------------- | ------------------------------------------------------------------- |
+| Valid person and clothing images | Request is processed and a result is returned                       |
+| Missing person image             | Request is rejected with a clear error                              |
+| Missing clothing image           | Request is rejected with a clear error                              |
+| Unsupported image format         | Validation error is returned                                        |
+| Model unavailable                | Service reports a controlled failure                                |
+| AI inference fails               | API returns an appropriate error without exposing sensitive details |
+| Valid end-to-end request         | Frontend displays the generated result                              |
+| Repeated requests                | Service behavior and resource usage are recorded                    |
 
 ### Deliverables
 
-- Tested MVP.
-- Final evaluation report.
-- Installation and usage documentation.
-- Model and dataset license review.
-- Demonstration materials.
-- Future development plan.
+* `docs/Testing_Plan.md`
+* `docs/Test_Cases.md`
+* `docs/Test_Results.md`
+* `docs/Bug_Reports.md`
+* Automated test scripts, if applicable.
+* Screenshots or other evidence of successful execution.
 
-### Acceptance Criteria
+### Completion Criteria
 
-- The main user workflow works in the agreed environment.
-- Critical errors are documented and resolved where possible.
-- Visual and performance results are recorded.
-- Setup instructions are reproducible.
-- Known limitations and licensing constraints are clearly documented.
+* Critical user flows have been tested.
+* Test results and known limitations are documented.
+* Major defects are fixed or explicitly recorded.
+* The MVP satisfies the agreed acceptance criteria.
+
+# M7 — Final Presentation & Reports
+
+**Deadline: 4 December 2026**
+
+### Objectives
+
+Prepare the final technical report, user instructions, presentation, and project demonstration.
+
+### Tasks
+
+1. Consolidate project planning, literature review, requirements, design, implementation, and testing documentation.
+2. Prepare the final technical report.
+3. Write the user manual.
+4. Finalize the README and API documentation.
+5. Prepare a presentation explaining the problem, approach, architecture, implementation, results, challenges, and future work.
+6. Record a demonstration video if required or feasible.
+7. Verify repository accessibility and ensure that setup instructions work.
+8. Review the final grading criteria and required submissions.
+
+### Deliverables
+
+* `docs/Final_Report.md` or a final report in the required format.
+* `docs/User_Manual.md`
+* `docs/Technical_Documentation.md`
+* `docs/Testing_Plan.md`
+* `docs/Test_Results.md`
+* `presentation/VirtuFit_Final_Presentation.pptx`
+* Optional demonstration video.
+* Final GitHub repository with organized source code and documentation.
+* Deployment link or executable/package, if applicable.
+
+### Completion Criteria
+
+* All required documentation is available on GitHub.
+* The final report reflects the actual implementation and test results.
+* The presentation and demonstration are ready.
+* Known limitations and future improvements are clearly stated.
+* All required submissions are completed by 4 December 2026.
 
 ---
 
-## Team Responsibilities
+# 3. Team Roles and Responsibilities
 
-### Member 1 — Project Lead and Integration
+The following is a proposed allocation for a five-member team. Replace the role labels with the actual member names and adjust them according to each person's skills.
 
-- Coordinate milestones and task assignments.
-- Maintain project scope and documentation.
-- Track progress through GitHub Issues.
-- Review Pull Requests and coordinate integration.
-- Support the final system evaluation.
+| Member                               | Primary Responsibility                                                       | Main Deliverables                                                   |
+| ------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Member 1 — Team Leader / Integration | Project planning, milestones, GitHub coordination, integration, final review | Planning documents, integration workflow, final report coordination |
+| Member 2 — AI / Computer Vision      | Model loading, preprocessing, inference, output evaluation                   | AI service, model documentation, AI test results                    |
+| Member 3 — Backend Developer         | FastAPI endpoints, validation, error handling, API documentation             | Backend modules, requirements, API documentation                    |
+| Member 4 — Frontend Developer        | User interface, image upload, previews, API integration                      | Frontend implementation, UI/UX documentation                        |
+| Member 5 — Testing & Documentation   | Test plans, test cases, bug tracking, diagrams, presentation support         | Test reports, diagrams, user manual, presentation assets            |
 
-### Member 2 — AI Model Research and Inference
+**Shared responsibilities:** Every member should review relevant documentation, test their own contribution, commit work to GitHub, and help resolve integration issues. The team leader coordinates the work rather than performing every task personally.
 
-- Investigate suitable Virtual Try-On models.
-- Review model requirements and licensing.
-- Configure the selected model in Google Colab.
-- Run baseline inference experiments.
-- Document model behavior and limitations.
+# 4. Risk Assessment and Mitigation
 
-### Member 3 — Dataset and Image Processing
+| Risk                                 | Impact                             | Mitigation                                                                                            |
+| ------------------------------------ | ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| AI inference is too slow             | Poor user experience               | Measure inference time, optimize where feasible, and document hardware constraints                    |
+| Colab runtime disconnects            | Interrupted service                | Save model weights and code, document environment setup, and provide a reproducible restart procedure |
+| Model files are missing or corrupted | Model cannot load                  | Verify required files and test model initialization                                                   |
+| Frontend-backend integration fails   | End-to-end workflow is unavailable | Agree on API contracts early and test integration incrementally                                       |
+| GPU or memory limitations            | Inference fails                    | Record resource requirements and handle resource errors gracefully                                    |
+| Git merge conflicts                  | Lost time or inconsistent code     | Use small commits, branches, and coordinated integration                                              |
+| Privacy or image exposure            | User data risk                     | Validate access, avoid logging image contents, and define retention and deletion policies             |
+| Schedule delays                      | Missed deadlines                   | Prioritize MVP functionality and track progress against milestones                                    |
 
-- Investigate dataset structure and permissions.
-- Validate image data and annotations.
-- Implement required preprocessing.
-- Prepare representative evaluation samples.
-- Document data quality and processing requirements.
+# 5. Key Performance Indicators (KPIs)
 
-### Member 4 — Backend Development
+The team should establish baseline results during implementation and report actual measurements rather than inventing performance claims.
 
-- Develop the FastAPI application.
-- Implement image upload and validation.
-- Integrate the AI inference interface.
-- Add error handling and API tests.
-- Document backend setup and usage.
+| KPI                      | Measurement                                                           |
+| ------------------------ | --------------------------------------------------------------------- |
+| End-to-end success rate  | Percentage of valid test requests that produce a usable result        |
+| Inference latency        | Time taken by the AI model to process a request                       |
+| Total response time      | Time from API request submission to result delivery                   |
+| API reliability          | Successful requests divided by total valid test requests              |
+| Input validation         | Percentage of defined invalid-input cases handled correctly           |
+| Test coverage            | Percentage of defined test cases executed and passed                  |
+| Integration completion   | Number of required component integrations verified                    |
+| Documentation completion | Number of required deliverables completed and reviewed                |
+| User acceptance          | Results from a defined user acceptance test                           |
+| Repository readiness     | Required source code and documentation are committed and reproducible |
 
-### Member 5 — Frontend Development
+Targets should be agreed upon by the team based on the available hardware, project scope, and evaluation requirements.
 
-- Develop the React interface.
-- Implement image uploads and previews.
-- Integrate the backend API.
-- Display results and processing states.
-- Test the user workflow and usability.
+# 6. GitHub Repository Structure
 
-### Collaboration Rules
+A suggested structure is:
 
-- Every task must have a clear owner.
-- Shared tasks must have an explicitly assigned lead.
-- Use separate feature branches for development.
-- Submit changes through Pull Requests.
-- Review changes before merging into the main branch.
-- Keep commits focused and use descriptive messages.
-- Never commit secrets, restricted datasets, or large model weights.
-- Document setup instructions and important technical decisions.
-- Report blockers early and update task status regularly.
+```text
+VirtuFit/
+├── backend/
+│   ├── main.py
+│   ├── ai_service.py
+│   └── requirements.txt
+├── frontend/
+├── docs/
+│   ├── Milestones.md
+│   ├── Project_Proposal.md
+│   ├── Project_Plan.md
+│   ├── Team_Roles.md
+│   ├── Risk_Assessment.md
+│   ├── KPIs.md
+│   ├── Literature_Review.md
+│   ├── Stakeholder_Analysis.md
+│   ├── Functional_Requirements.md
+│   ├── Non_Functional_Requirements.md
+│   ├── System_Analysis_and_Design.md
+│   ├── API_Documentation.md
+│   ├── Testing_Plan.md
+│   ├── Test_Results.md
+│   ├── User_Manual.md
+│   └── diagrams/
+├── presentation/
+├── tests/
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-## Milestone Management
+This is a proposed structure, not a claim that every directory or document already exists. Keep the actual project structure consistent with the implementation.
 
-Each milestone must have:
+**Important:** Do not commit `.env` files containing secrets, `.venv`, large model weights, private user images, or temporary generated files. Store model weights in an appropriate external location and document how to retrieve them.
 
-- A defined objective.
-- Assigned task owners.
-- Clear deliverables.
-- Testable acceptance criteria.
-- A review before moving to the next milestone.
+# 7. Definition of Project Completion
 
-Dates and deadlines will be agreed upon by the team based on available time, model complexity, and project requirements.
+VirtuFit will be considered ready for final submission when:
 
-## Current Status
+1. All required planning, research, and requirements documents are completed.
+2. System design diagrams and architecture documentation are available.
+3. The AI model, backend, and frontend are integrated into a working MVP.
+4. The API and end-to-end workflow have been tested.
+5. Test results, defects, and known limitations are documented.
+6. Installation and execution instructions are reproducible.
+7. Source code and required documentation are available in the GitHub repository.
+8. The final report, presentation, and user manual are ready.
+9. The team has verified the final submission against the official DEPI evaluation requirements.
 
-Current milestone: Milestone 1 — Requirements, Research, and Setup.
-
-Immediate priorities:
-
-1. Review and approve the project scope.
-2. Complete model and dataset research.
-3. Verify licensing constraints.
-4. Confirm team assignments.
-5. Prepare the first reproducible Google Colab experiment.
-
-Milestone completion must be based on the acceptance criteria rather than task completion alone.
+**Submission note:** The deadlines above follow the DEPI schedule provided by the team. Any additional lecturer-specific requirements or grading weights should be added when officially confirmed.

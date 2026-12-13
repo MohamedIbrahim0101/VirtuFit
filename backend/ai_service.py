@@ -1,6 +1,6 @@
-﻿import asyncio
+﻿
+import asyncio
 import os
-
 import httpx
 
 
@@ -9,18 +9,11 @@ class AIServiceError(Exception):
 
 
 def get_ai_service_url() -> str:
-    """
-    Read the remote AI endpoint URL from an environment variable.
-
-    Example:
-    https://your-public-host/try-on
-    """
     url = os.getenv("VIRTUFIT_AI_URL", "").strip()
 
     if not url:
         raise AIServiceError(
-            "AI service URL is not configured. "
-            "Set the VIRTUFIT_AI_URL environment variable."
+            "AI service URL is not configured. Set VIRTUFIT_AI_URL."
         )
 
     if not url.startswith(("http://", "https://")):
@@ -38,18 +31,14 @@ async def generate_try_on(
     clothing_image: bytes,
     clothing_filename: str,
     clothing_content_type: str,
-    category: str = "tops",
+    category: str = "auto",
+    steps: int = 40,
+    seed: int = 42,
+    neck: float = 0.28,
 ) -> tuple[bytes, str]:
-    """
-    Send images to the remote AI service.
-
-    Workflow:
-    1. Upload the images and receive a job_id.
-    2. Poll the job status until it completes or fails.
-    3. Download and return the generated image.
-    """
 
     url = get_ai_service_url()
+    base_url = url.removesuffix("/try-on")
 
     files = {
         "person_image": (
@@ -64,17 +53,15 @@ async def generate_try_on(
         ),
     }
 
-    data = {"category": category}
-
     timeout = httpx.Timeout(
         connect=30.0,
-        read=60.0,
+        read=120.0,
         write=120.0,
         pool=30.0,
     )
 
-    # Maximum time allowed for the entire try-on job.
     max_wait_seconds = 900
+    poll_interval = 3
 
     try:
         async with httpx.AsyncClient(
@@ -82,11 +69,9 @@ async def generate_try_on(
             follow_redirects=True,
         ) as client:
 
-            # Step 1: Submit the try-on job.
             response = await client.post(
                 url,
                 files=files,
-                data=data,
             )
 
             if response.is_error:
@@ -104,15 +89,10 @@ async def generate_try_on(
                 ) from exc
 
             if not isinstance(job_id, str) or not job_id.strip():
-                raise AIServiceError(
-                    "The AI service returned an invalid job ID."
-                )
-
-            # Step 2: Prepare job status and result URLs.
-            base_url = url.removesuffix("/try-on")
+                raise AIServiceError("Invalid job ID.")
 
             status_url = f"{base_url}/jobs/{job_id}"
-            result_url = f"{status_url}/result"
+            result_url = f"{base_url}/result"
 
             start_time = asyncio.get_running_loop().time()
 
@@ -123,13 +103,10 @@ async def generate_try_on(
 
                 if elapsed >= max_wait_seconds:
                     raise AIServiceError(
-                        "Try-on generation exceeded the 15-minute "
-                        "time limit. Check that "
-                        "the configured GPU worker is available."
+                        "Try-on generation exceeded the 15-minute limit."
                     )
 
-                # Give the model time to process the images.
-                await asyncio.sleep(3)
+                await asyncio.sleep(poll_interval)
 
                 status_response = await client.get(status_url)
 
@@ -144,36 +121,35 @@ async def generate_try_on(
                     status_data = status_response.json()
                 except ValueError as exc:
                     raise AIServiceError(
-                        "The AI service returned an invalid "
-                        "job status response."
+                        "Invalid AI job status response."
                     ) from exc
 
                 status = status_data.get("status")
 
-                # The model reported a processing failure.
-                if status == "failed":
-                    error_message = status_data.get("error")
+                if status in ("queued", "processing", "running"):
+                    continue
 
+                if status == "failed":
                     raise AIServiceError(
                         "Try-on generation failed: "
-                        f"{error_message or 'Unknown model error.'}"
+                        f"{status_data.get('error') or 'Unknown model error.'}"
                     )
 
-                # The generated image is ready.
                 if status == "completed":
-                    image_response = await client.get(result_url)
+                    image_response = await client.get(
+                        result_url,
+                        params={"job_id": job_id},
+                    )
 
                     if image_response.is_error:
                         raise AIServiceError(
-                            f"Could not download the generated image. "
+                            f"Could not download generated image. "
                             f"HTTP {image_response.status_code}: "
                             f"{image_response.text[:300]}"
                         )
 
                     content_type = (
-                        image_response.headers.get(
-                            "content-type", ""
-                        )
+                        image_response.headers.get("content-type", "")
                         .split(";")[0]
                         .strip()
                         .lower()
@@ -181,9 +157,7 @@ async def generate_try_on(
 
                     if not content_type.startswith("image/"):
                         raise AIServiceError(
-                            "The AI service did not return an image. "
-                            f"Received content type: "
-                            f"{content_type or 'unknown'}."
+                            f"Invalid result content type: {content_type}"
                         )
 
                     if not image_response.content:
@@ -193,22 +167,17 @@ async def generate_try_on(
 
                     return image_response.content, content_type
 
-                # Continue polling while the job is in progress.
-                if status not in ("queued", "running"):
-                    raise AIServiceError(
-                        "The AI service returned an unexpected "
-                        f"job status: {status!r}."
-                    )
+                raise AIServiceError(
+                    f"Unexpected AI job status: {status!r}"
+                )
 
     except httpx.TimeoutException as exc:
         raise AIServiceError(
-            "A request to the AI service timed out. Check that "
-            "the configured GPU worker is available."
+            "A request to the AI service timed out."
         ) from exc
 
     except httpx.RequestError as exc:
         raise AIServiceError(
-            "Could not connect to the AI service. Check the public "
-            "URL and make sure the configured GPU worker is running."
+            "Could not connect to the AI service. "
+            "Check the ngrok URL and Kaggle runtime."
         ) from exc
-
